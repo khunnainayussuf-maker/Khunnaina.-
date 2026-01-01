@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mixx by Yas - Huduma za Kifedha kwa Mtandao</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        /* Rangiza Blue na Yellow */
+        :root {
+            --primary-blue: #0066CC;
+            --dark-blue: #00008B;
+            --light-blue: #E6F2FF;
+            --primary-yellow: #FFD700;
+            --dark-yellow: #FFA500;
+            --light-yellow: #FFF8DC;
+        }
+
+        /* Header na Navigation */
+        header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-yellow);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-yellow);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-yellow);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background-color: var(--primary-yellow);
+            color: var(--dark-blue);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background-color: var(--dark-yellow);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-yellow);
+            margin: 1rem auto;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary-yellow);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #666;
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--light-blue);
+            padding: 3rem;
+            border-radius: 15px;
+        }
+
+        .service-item {
+            background-color: white;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-yellow);
+        }
+
+        .service-item h3 {
+            color: var(--dark-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--light-yellow);
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            border-top: 3px solid var(--primary-blue);
+        }
+
+        .contact-item h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--primary-yellow);
+            text-decoration: none;
+            margin: 0 1rem;
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+            }
+
+            nav ul li {
+                margin: 0 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">MIXX BY YAS</div>
+            <ul>
+                <li><a href="#home">Nyumbani</a></li>
+                <li><a href="#features">Vipengele</a></li>
+                <li><a href="#services">Huduma</a></li>
+                <li><a href="#contact">Mawasiliano</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Master Your Money Effortlessly</h1>
+        <p>Mixx - Empowering Your Financial Freedom. Gundua ulimwengu wa huduma za pesa za mkononi zilizoundwa kwa ajili yako.</p>
+        <a href="#features" class="cta-button">Jifunze Zaidi</a>
+    </section>
+
+    <main>
+        <section id="features">
+            <h2>Find Your Mixx</h2>
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 2rem;">Tunatoa suluhisho za kifedha salama, za urahisi na zilizoundwa kulingana na mahitaji yako.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🔗 Link Multiple Mixx Accounts</h3>
+                    <p>Huna haja ya vifaa vingi. Ongeza akaunti zako zote kwenye app moja na ubadilishe profilia kwa urahisi.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>💸 Send Money to Multiple Accounts</h3>
+                    <p>Tuma pesa kwa urahisi kwa watu wengi. Haraka, rahisi, bila matatizo.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>💬 Send Money with a Personal Touch</h3>
+                    <p>Ongeza ujumbe wa tarakimu, ya kumbukumbu ya miaka, au salamu za msimu ili kufanya kila muamala kuwa na maana zaidi.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📍 Agents & Shops Locator</h3>
+                    <p>Tumia programu kupata Duka la Yas au wakala wa karibu popote ulipo.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🏢 Corporate Solutions</h3>
+                    <p>Washirika wa Corporate Mixx sasa wanaweza kutuma misaada ya mshahara na kusimamia gharama kupitia Mixx Super App.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📱 Mini Apps</h3>
+                    <p>Fikia mini apps muhimu kama DStv App, TRC App, na zaidi, zilizomo ndani ya Mixx Super App.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <h2>Huduma Zetu Kuu</h2>
+            
+            <div class="service-item">
+                <h3>Send Money Service</h3>
+                <p>Tuma na upokeze pesa kwa usalama na speedi bila kuingilia mkono wowote. Huduma yetu ya kutuma pesa inahakikisha kwamba fedha zinafika kwa muda na kwa gharama nafuu.</p>
+            </div>
+
+            <div class="service-item">
+                <h3>Business 360 Portal</h3>
+                <p>Suluhisho lako la Kichochote kwa Usimamizi wa Kifedha Usio na Matatizo. Jishuhulie njia ya smart ya kusimamia fedha na jukwaa letu lilitengenezwa kuwawezesha biashara na taasisi kukusanya na kutoa malipo. Rahisisha muamala, ongeza ufanisi, na udumisha udhibiti wako, yote kutoka kitovu kimoja kizuri.</p>
+            </div>
+
+            <div class="service-item">
+                <h3>Yas Stores & Wakala Network</h3>
+                <p>Tunatua huduma zetu kwa njia ya maduka na wakala wa karibu nawe. Pata huduma za kifedha, lipia bili, nunua vifurushi vya data na zaidi kwenye hali ya kuonekana.</p>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>We're Here to Help</h2>
+            <p>Wasiiliana nasi kwa usaidizi, maswali au tatatizo lolote. Timu yetu ya msaada iko tayari kukusaidia.</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📧 Email</h3>
+                    <p>customercare@yas.co.tz</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>📞 Huduma kwa Wateja</h3>
+                    <p>+255 123 456 789</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>🏢 Ofisi Kuu</h3>
+                    <p>Dar es Salaam, Tanzania</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>⏰ Siku za Kazi</h3>
+                    <p>Siku za Jumatatu - Ijumaa: 8:00 AM - 5:00 PM</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Mixx by Yas Tanzania. Haki zote hazimiliki.</p>
+        <p>Huduma za Kifedha za Mtandao kwa Nyanja Yote</p>
+        <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+            <a href="#">LinkedIn</a>
+        </div>
+    </footer>
+</body>
+</html>
